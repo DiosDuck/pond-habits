@@ -1,6 +1,7 @@
 ---
 name: explain
 description: Explain a file, a folder, a branch or a pull request of this repo at the owner's level (PHP expert, learning Laravel, React and deploy pipelines). Use when the owner asks "explain", "what does this do", "walk me through" or runs /explain.
+model: sonnet
 ---
 
 # /explain

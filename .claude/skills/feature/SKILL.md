@@ -30,6 +30,11 @@ Do not skip a STOP: the owner must answer before you continue.
 
 ## 4. Implement
 
+- Give this step to the `implementer` agent (`.claude/agents/implementer.md`, Sonnet). It costs less
+  than the session model for the step that uses the most tokens. Give it the branch, the test files,
+  the scenario IDs and the related ADRs. Then review its diff and its open points before the commit.
+- If the agent stops on a wrong test or a design question, ask the owner. Do not guess.
+- The rules below apply to the agent and to you.
 - Write the smallest code that makes the tests pass. Follow the existing structure.
 - A new package needs a reason. Note it for the PR text ("Why these packages").
 - A changed decision needs the `/adr` skill.

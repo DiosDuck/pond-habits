@@ -1,6 +1,7 @@
 ---
 name: adr
 description: Write a new Architecture Decision Record or update an existing one in docs/adr/, and update the privacy deviations when the privacy baseline changes. Use when a decision is made or changed, when /feature needs it, or when the owner runs /adr.
+model: opus
 ---
 
 # /adr
