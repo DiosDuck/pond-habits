@@ -10,12 +10,24 @@ import '@fontsource/nunito/800.css'
 
 import { App } from './app/App.tsx'
 import { debugEnabled, startDebugLog } from './debug/debugLog.ts'
+import { installBackGuard, needsBackGuard } from './pwa/backGuard.ts'
 import './index.css'
 import { sentryOptions } from './monitoring/sentry.ts'
 import { startTheme } from './theme/theme.ts'
 
 // The saved theme before the first render, so the page does not flash in the wrong colours.
 startTheme()
+
+// Firefox on Android: "Back" on the first screen of the installed app shows an empty page.
+// The guard keeps the user on the page. See pwa/backGuard.ts.
+if (
+  needsBackGuard(
+    navigator.userAgent,
+    window.matchMedia('(display-mode: standalone)').matches,
+  )
+) {
+  installBackGuard(window)
+}
 
 // TEMPORARY probe for the blank page after "Back" (Firefox on Android). Only with "?debug".
 if (debugEnabled(window.location.search, localStorage)) {
