@@ -10,7 +10,7 @@ import '@fontsource/nunito/800.css'
 
 import { App } from './app/App.tsx'
 import { debugEnabled, startDebugLog } from './debug/debugLog.ts'
-import { installBackGuard, needsBackGuard } from './pwa/backGuard.ts'
+import { installBackGuardOnFirstTap, needsBackGuard } from './pwa/backGuard.ts'
 import './index.css'
 import { sentryOptions } from './monitoring/sentry.ts'
 import { startTheme } from './theme/theme.ts'
@@ -19,14 +19,14 @@ import { startTheme } from './theme/theme.ts'
 startTheme()
 
 // Firefox on Android: "Back" on the first screen of the installed app shows an empty page.
-// The guard keeps the user on the page. See pwa/backGuard.ts.
+// The guard keeps the user on the page. It starts at the first tap. See pwa/backGuard.ts.
 if (
   needsBackGuard(
     navigator.userAgent,
     window.matchMedia('(display-mode: standalone)').matches,
   )
 ) {
-  installBackGuard(window)
+  installBackGuardOnFirstTap(window)
 }
 
 // TEMPORARY probe for the blank page after "Back" (Firefox on Android). Only with "?debug".

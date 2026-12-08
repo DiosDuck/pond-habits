@@ -51,3 +51,33 @@ export function installBackGuard(win: Window): () => void {
     win.removeEventListener('popstate', onPopState)
   }
 }
+
+// A real tap sends several of these events. Any one of them starts the guard.
+const tapEvents = ['pointerup', 'touchend', 'click', 'keydown'] as const
+
+// Firefox skips a history entry on Back when the user did not tap while that entry was current.
+// So the guard must add its entry inside the first tap: the tap then lands on the first entry,
+// and Back can return to it. A guard that starts at page load adds the entry before any tap, so
+// the first entry never has a tap, and Back leaves the app.
+//
+// The listeners use the capture phase, so no page code can stop the event first.
+// Starts the guard on the first tap. It returns a function that stops it.
+export function installBackGuardOnFirstTap(win: Window): () => void {
+  let stopGuard: (() => void) | undefined
+
+  function removeListeners(): void {
+    for (const type of tapEvents) win.removeEventListener(type, onTap, true)
+  }
+
+  function onTap(): void {
+    removeListeners()
+    stopGuard = installBackGuard(win)
+  }
+
+  for (const type of tapEvents) win.addEventListener(type, onTap, true)
+
+  return () => {
+    removeListeners()
+    stopGuard?.()
+  }
+}
