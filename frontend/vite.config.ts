@@ -17,6 +17,9 @@ export default defineConfig({
     VitePWA({
       // ADR 0024: the app asks the user before it loads a new version (UpdatePrompt).
       registerType: 'prompt',
+      // Staging is behind basic auth. With this, the browser sends the login with the manifest
+      // request. Without the manifest, Firefox on Android installs a plain shortcut.
+      useCredentials: true,
       manifest: {
         // Do not change id, start_url or scope: each user must install the app again after a change.
         id: '/',
