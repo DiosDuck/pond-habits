@@ -4,6 +4,9 @@
 //
 // How: the app owns two history entries for the first screen, "base" and "top". The user
 // stands on "top". "Back" goes to "base"; then the guard adds a new "top" at once.
+//
+// When: at the first tap, not at page load (installBackGuardOnFirstTap, below). Firefox skips
+// a history entry on Back when the user did not tap while that entry was current.
 
 export const guardKey = 'pondBackGuard'
 
