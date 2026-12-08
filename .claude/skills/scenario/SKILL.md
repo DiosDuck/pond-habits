@@ -1,6 +1,7 @@
 ---
 name: scenario
 description: Add a documented scenario (SCN-* ID and expected domain events) to docs/product/ and an empty feature test with the same ID and event list. Use when a flow needs a scenario, when the /feature skill asks for one, or when the owner runs /scenario.
+model: sonnet
 ---
 
 # /scenario

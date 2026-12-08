@@ -25,7 +25,8 @@ export GITLEAKS_IMAGE ZAP_IMAGE
 	test test-backend test-frontend lint lint-backend lint-frontend fix check check-fast \
 	admin export-user delete-user build-frontend e2e lighthouse mutation hooks hook-pre-commit lint-repo test-guard deps-check \
 	install install-backend install-frontend audit licence-check secrets-scan selftest images \
-	mutation-backend mutation-frontend ansible-image provision-check provision-bootstrap provision lint-infra zap-baseline
+	mutation-backend mutation-frontend ansible-image provision-check provision-bootstrap provision lint-infra zap-baseline \
+	clean-docker disk-check
 
 help: ## Show this list
 	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -210,6 +211,16 @@ test-guard: ## Fail if this branch changes an existing test (compared with origi
 deps-check: ## List the new packages on this branch (the PR needs a "Why this package" line)
 	bash scripts/new-deps-check.sh origin/main
 
+## Disk. A full disk stops the computer. See docs/runbooks/docker-disk.md.
+
+clean-docker: ## Remove unused Docker images, stopped containers and old build cache. The data volumes stay.
+	docker container prune -f
+	docker image prune -f
+	docker builder prune -f --keep-storage 5GB
+
+disk-check: ## Stop when the disk has less than 10 GB free
+	bash scripts/disk-check.sh 10
+
 hook-pre-commit:
 	bash scripts/pre-commit-check.sh
 
@@ -221,7 +232,10 @@ fix: ## Format the changed files that are not committed yet
 
 check-fast: lint ## The fast checks (the pre-push hook runs this)
 
+# Each run builds images again. Clean first, so that old images from a failed run go too.
 check: ## Run all checks
+	$(MAKE) clean-docker
+	$(MAKE) disk-check
 	$(COMPOSE) config --quiet
 	$(MAKE) selftest
 	$(MAKE) lint

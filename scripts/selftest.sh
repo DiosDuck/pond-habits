@@ -160,5 +160,9 @@ expect 1 "pre-push: push to main fails" bash scripts/pre-push-check.sh <<< "refs
 expect 1 "pre-push: wrong branch name fails" bash scripts/pre-push-check.sh <<< "refs/heads/stuff $head refs/heads/stuff $z"
 expect 1 "pre-push: force push fails" bash scripts/pre-push-check.sh <<< "refs/heads/feat/x $old refs/heads/feat/x $head"
 
+# --- disk-check
+expect 0 "disk: 0 GB minimum passes" bash scripts/disk-check.sh 0 .
+expect 1 "disk: a very large minimum fails" bash scripts/disk-check.sh 999999999 .
+
 echo "scripts selftest: $pass passed, $fail failed"
 [ "$fail" = 0 ]

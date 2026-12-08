@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/DiosDuck/pond-habits/compare/v0.1.0...v0.1.1) (2026-12-07)
+
+
+### Bug fixes
+
+* **deps:** update laravel/framework and cross-spawn for security advisories ([#51](https://github.com/DiosDuck/pond-habits/issues/51)) ([d35b88b](https://github.com/DiosDuck/pond-habits/commit/d35b88b10ac51f5f9f8051ab6012ef419839d56f))
+
 ## 0.1.0 (2026-11-27)
 
 

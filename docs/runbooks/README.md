@@ -6,6 +6,7 @@ Step-by-step procedures for the server. Read the whole procedure before you star
 |---|---|
 | [deploy.md](deploy.md) | You release to production, a deploy fails, you roll back, or you change a secret or a server fact |
 | [restore.md](restore.md) | Data is lost or wrong, a migration broke data, or the server is lost |
+| [docker-disk.md](docker-disk.md) | The disk of your development machine is full of Docker images |
 
 ## Alerts (all by email, ADR 0014)
 
