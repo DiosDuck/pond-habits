@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.2](https://github.com/DiosDuck/pond-habits/compare/v0.1.1...v0.1.2) (2026-12-08)
+
+
+### Bug fixes
+
+* **pwa:** add a temporary debug panel behind ?debug ([#57](https://github.com/DiosDuck/pond-habits/issues/57)) ([e0b7136](https://github.com/DiosDuck/pond-habits/commit/e0b713622544d86e57398946c378ac0471f2e156))
+* **pwa:** add PNG icons so Firefox on Android shows the logo ([#60](https://github.com/DiosDuck/pond-habits/issues/60)) ([5b8ec08](https://github.com/DiosDuck/pond-habits/commit/5b8ec08990ac34f917bd280aa53e6f618726b956))
+* **pwa:** keep the user on the first screen after Back in Firefox on Android ([#59](https://github.com/DiosDuck/pond-habits/issues/59)) ([e38b3e8](https://github.com/DiosDuck/pond-habits/commit/e38b3e896691987a2f48d4c15b465aae730867aa))
+* **pwa:** send the credentials with the manifest request ([#61](https://github.com/DiosDuck/pond-habits/issues/61)) ([75497f5](https://github.com/DiosDuck/pond-habits/commit/75497f5edb6b3aa413869bbfcc0cfa1a4feda5d9))
+* **pwa:** start the Back guard at the first tap ([#62](https://github.com/DiosDuck/pond-habits/issues/62)) ([e4dfa55](https://github.com/DiosDuck/pond-habits/commit/e4dfa55c0b41dcf241d8dff14f365e0d42b74e44))
+
 ## [0.1.1](https://github.com/DiosDuck/pond-habits/compare/v0.1.0...v0.1.1) (2026-12-07)
 
 
