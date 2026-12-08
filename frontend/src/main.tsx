@@ -9,7 +9,6 @@ import '@fontsource/nunito/700.css'
 import '@fontsource/nunito/800.css'
 
 import { App } from './app/App.tsx'
-import { debugEnabled, startDebugLog } from './debug/debugLog.ts'
 import { installBackGuardOnFirstTap, needsBackGuard } from './pwa/backGuard.ts'
 import './index.css'
 import { sentryOptions } from './monitoring/sentry.ts'
@@ -27,11 +26,6 @@ if (
   )
 ) {
   installBackGuardOnFirstTap(window)
-}
-
-// TEMPORARY probe for the blank page after "Back" (Firefox on Android). Only with "?debug".
-if (debugEnabled(window.location.search, localStorage)) {
-  startDebugLog(window, localStorage)
 }
 
 // Error reports (ADR 0014): only on the real hosts and only with a DSN. The SDK loads as a
