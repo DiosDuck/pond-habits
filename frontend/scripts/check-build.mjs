@@ -4,6 +4,7 @@
 // 3. The icons are PNG files of the declared size. Firefox on Android shows an empty circle when
 //    the manifest has no PNG icon (an SVG icon is not enough). The maskable icon and the Apple
 //    touch icon have no transparent pixels: the system cuts their corners itself.
+// 4. The manifest link sends the credentials, so the manifest also loads behind basic auth (staging).
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -111,6 +112,12 @@ if (!apple) {
 }
 if (!html.includes('manifest.webmanifest'))
   errors.push('index.html has no link to the manifest.')
+// Staging is behind basic auth. A browser fetches the manifest without the password, unless the
+// link has crossorigin="use-credentials". Without the manifest, Firefox on Android installs a
+// plain shortcut: a letter icon and the current page as the start page.
+const manifestLink = html.match(/<link[^>]*rel="manifest"[^>]*>/)?.[0] ?? ''
+if (!manifestLink.includes('crossorigin="use-credentials"'))
+  errors.push('The manifest link has no crossorigin="use-credentials".')
 if (!existsSync(join(dist, 'sw.js')))
   errors.push('dist/sw.js (the service worker) is missing.')
 
