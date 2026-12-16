@@ -38,7 +38,7 @@ services:
   # Catches all staging mail. Its web UI is on 127.0.0.1 only; "tailscale serve" makes it
   # reachable on the tailnet (infra/ansible/roles/tailnet_serve).
   mailpit:
-    image: axllent/mailpit:v1.34
+    image: axllent/mailpit:v1.35
     restart: unless-stopped
     networks: [app]
     ports: ["127.0.0.1:${MAILPIT_UI_PORT:-}:8025"]
