@@ -67,7 +67,7 @@ export default defineConfig({
     // "caddy" is the host name that the E2E tests use inside the Docker network.
     allowedHosts: ['localhost', 'caddy'],
     // The browser opens the app through Caddy on port 8080 (one origin).
-    hmr: { clientPort: 8080 },
+    ws: { clientPort: 8080 },
     fs: {
       // StrykerJS runs the tests in a sandbox folder with a link to node_modules.
       // Vite follows the link and refuses files outside the sandbox (for example the "?raw" icons).

@@ -26,7 +26,7 @@ export function SetPasswordPage() {
     })
     .refine((values) => values.password === values.repeat, {
       path: ['repeat'],
-      message: t('setPassword.noMatch'),
+      error: t('setPassword.noMatch'),
     })
   type Values = z.infer<typeof schema>
 
