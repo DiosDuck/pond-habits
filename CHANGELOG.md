@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/DiosDuck/pond-habits/compare/v0.1.2...v0.1.3) (2026-12-21)
+
+
+### Bug fixes
+
+* **deps:** replace deprecated frontend options and update composer lock ([#69](https://github.com/DiosDuck/pond-habits/issues/69)) ([efd03b9](https://github.com/DiosDuck/pond-habits/commit/efd03b9aec4fd144a161e58fc42c5ee63f908be4))
+* **deps:** update npm packages (non-major) ([#65](https://github.com/DiosDuck/pond-habits/issues/65)) ([fd1be8c](https://github.com/DiosDuck/pond-habits/commit/fd1be8c326bd5900c5b287a57545113929645739))
+
 ## [0.1.2](https://github.com/DiosDuck/pond-habits/compare/v0.1.1...v0.1.2) (2026-12-08)
 
 
